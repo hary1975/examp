@@ -1,0 +1,452 @@
+[
+  {
+    "q": "Sebuah tim teknisi sedang merancang sistem pemantau suhu ruangan server berbasis mikrokontroler. Sistem ini dirancang khusus untuk menjalankan satu tugas utama secara terus-menerus tanpa gangguan sistem operasi berat. Perangkat keras yang digunakan mengintegrasikan prosesor, memori, dan antarmuka I/O dalam satu cip tunggal.Apakah nama komponen utama terintegrasi tersebut?",
+    "embed_html": "",
+    "options": [
+      "Mikroprosesor",
+      "Mikrokontroler",
+      "DSP",
+      "FPGA",
+      "GPU"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Seorang mahasiswa teknik elektro sedang membuat alat penyiram tanaman otomatis. Ia menggunakan papan pengembangan yang dilengkapi prosesor ESP32 karena memerlukan koneksi Wi-Fi dan Bluetooth bawaan. Papan ini sangat populer di kalangan pembuat proyek IoT karena fleksibilitasnya.Jenis arsitektur sistem yang digunakan dalam proyek ini adalah...",
+    "embed_html": "",
+    "options": [
+      "Standalone System",
+      "Embedded System",
+      "Cloud System",
+      "Mainframe",
+      "Supercomputer"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Pabrik otomotif memanfaatkan komputer khusus untuk mengendalikan sistem pengereman anti-terkunci (ABS) pada mobil. Sistem ini harus merespons input dari sensor kecepatan roda dalam hitungan milidetik secara presisi. Keterlambatan pemrosesan sekecil apa pun dapat berakibat fatal bagi keselamatan pengemudi.Sistem komputasi dengan karakteristik respons cepat ini disebut...",
+    "embed_html": "",
+    "options": [
+      "Soft Real-Time System",
+      "Hard Real-Time System",
+      "Batch Processing System",
+      "Time-Sharing System",
+      "Interactive System"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Tim pengembang smart home sedang menguji sensor pintu yang menggunakan daya baterai koin kecil. Perangkat ini dituntut untuk terus beroperasi selama beberapa tahun tanpa ganti baterai. Oleh karena itu, mikrokontroler harus memasuki mode konsumsi daya sangat rendah saat tidak aktif.Fitur manajemen daya yang dimaksud pada mikrokontroler tersebut adalah...",
+    "embed_html": "",
+    "options": [
+      "Fast Mode",
+      "Sleep / Power Down Mode",
+      "Overclock Mode",
+      "Turbo Mode",
+      "Active Mode"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Seorang perancang perangkat medis membuat mesin pemantau detak jantung pasien di rumah sakit. Sistem harus menampilkan grafik secara realtime dan memberikan sinyal peringatan jika ada keanehan. Toleransi keterlambatan pemrosesan data masih diperbolehkan dalam batas wajar tanpa merusak sistem.Kategori sistem real-time pada perangkat medis tersebut adalah...",
+    "embed_html": "",
+    "options": [
+      "Hard Real-Time",
+      "Soft Real-Time",
+      "Non Real-Time",
+      "Batch System",
+      "Critical Real-Time"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Seorang siswa SMK sedang menyambungkan sensor suhu analog ke pin mikrokontroler Arduino Uno. Karena prosesor hanya dapat mengolah data digital, sinyal analog dari sensor harus diubah terlebih dahulu menjadi deretan angka digital oleh komponen internal mikrokontroler.Komponen internal yang berfungsi melakukan konversi tersebut adalah...",
+    "embed_html": "",
+    "options": [
+      "DAC",
+      "ADC",
+      "PWM",
+      "GPIO",
+      "USART"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Dalam proyek pembuatan sistem penerangan jalan otomatis, digunakan modul LDR untuk mengukur intensitas cahaya matahari. Namun, mikrokontroler perlu mengirimkan sinyal analog buatan untuk mengatur tingkat kecerahan lampu LED secara bertahap menggunakan gelombang pulsa.Teknik modulasi yang digunakan untuk mengatur kecerahan LED adalah...",
+    "embed_html": "",
+    "options": [
+      "ADC",
+      "DAC",
+      "PWM",
+      "SPI",
+      "I2C"
+    ],
+    "answer": 2,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Tim teknisi komunikasi sedang menghubungkan dua modul elektronik yang berada dalam satu papan sirkuit. Mereka memilih protokol komunikasi serial yang menggunakan dua jalur data, yaitu SDA untuk data dan SCL untuk sinyal kuis atau jam sinkronisasi.Protokol komunikasi serial dua jalur yang dimaksud adalah...",
+    "embed_html": "",
+    "options": [
+      "UART",
+      "SPI",
+      "I2C",
+      "CAN Bus",
+      "RS-232"
+    ],
+    "answer": 2,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Seorang insinyur robotika menghubungkan modul sensor jarak ultrasonik ke mikrokontroler menggunakan komunikasi serial empat jalur. Protokol ini menggunakan jalur MISO, MOSI, SCK, dan SS untuk mengirimkan data dengan kecepatan yang sangat tinggi secara full-duplex.Nama protokol komunikasi serial empat jalur tersebut adalah...",
+    "embed_html": "",
+    "options": [
+      "I2C",
+      "UART",
+      "SPI",
+      "USB",
+      "Modbus"
+    ],
+    "answer": 2,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Pabrik merancang sistem navigasi kapal laut yang menggunakan memori khusus untuk menyimpan program firmware. Memori ini harus tetap menyimpan data program meskipun pasokan listrik utama dimatikan, namun datanya masih bisa dihapus dan ditulis ulang menggunakan sinyal listrik.Jenis memori non-volatile yang digunakan untuk firmware tersebut adalah...",
+    "embed_html": "",
+    "options": [
+      "SRAM",
+      "DRAM",
+      "EEPROM",
+      "Cache",
+      "Register"
+    ],
+    "answer": 2,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Seorang pengembang IoT merancang alat pemantau kualitas udara yang dipasang di tengah hutan. Alat ini membaca sensor gas setiap 10 menit lalu mengirimkan data ke cloud. Saat tidak membaca sensor, mikrokontroler mematikan sebagian besar periferalnya untuk menghemat energi.Strategi efisiensi energi yang diterapkan pada alat tersebut adalah...",
+    "embed_html": "",
+    "options": [
+      "Duty Cycling",
+      "Overclocking",
+      "Continuous Sampling",
+      "Pipelining",
+      "Parallel Processing"
+    ],
+    "answer": 0,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Saat memprogram mikrokontroler untuk mengontrol motor listrik, seorang programmer menambahkan komponen penunda waktu internal. Komponen ini menghitung detik berdasarkan gelombang kristal osilator tanpa membebankan instruksi utama pada unit pemroses sentral (CPU).Komponen hardware internal yang digunakan untuk fungsi penunda waktu adalah...",
+    "embed_html": "",
+    "options": [
+      "Watchdog Timer",
+      "Timer / Counter",
+      "Interrupt Controller",
+      "Regulating Transistor",
+      "Crystal Resonator"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Sebuah alat pemantau cuaca mendadak mengalami error akibat gangguan gelombang elektromagnetik. Beruntung, terdapat fitur keamanan hardware internal yang secara otomatis melakukan reset pada mikrokontroler ketika sistem mengalami pembekuan (freeze) atau looping tanpa henti.Fitur keselamatan otomatis pada mikrokontroler tersebut dinamakan...",
+    "embed_html": "",
+    "options": [
+      "Brown-out Reset",
+      "Watchdog Timer",
+      "Real-Time Clock",
+      "Power-on Reset",
+      "Auto-Reload Counter"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Seorang teknisi mendesain papan sirkuit untuk sistem alarm kebakaran. Ketika sensor asap mendeteksi bahaya, sensor langsung menghentikan eksekusi baris kode utama mikrokontroler secara instan untuk segera menjalankan fungsi penanganan darurat (Emergency Handler).Mekanisme penghentian sementara program utama ini dikenal sebagai...",
+    "embed_html": "",
+    "options": [
+      "Polling",
+      "Interrupt",
+      "Threading",
+      "Looping",
+      "Subroutine"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Dalam pemrograman sistem tertanam, terdapat teknik memeriksa status tombol secara terus menerus dalam suatu loop utama. Metode ini mudah dibuat tetapi membuang banyak daya CPU karena prosesor dipaksa mengecek keadaan pin berulang kali tanpa henti.Metode pengecekan status masukan secara berulang tersebut dinamakan...",
+    "embed_html": "",
+    "options": [
+      "Interrupt",
+      "Polling",
+      "DMA",
+      "Multitasking",
+      "Context Switching"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Sebuah sistem cerdas pemilah barang di pabrik menggunakan sensor optik. Untuk memindahkan data berukuran besar dari modul kamera langsung ke memori RAM tanpa melibatkan pemrosesan berulang oleh CPU, digunakan suatu saluran transmisi data khusus.Fitur transfer data cepat tanpa membebani CPU tersebut adalah...",
+    "embed_html": "",
+    "options": [
+      "ALU",
+      "DMA",
+      "FIFO",
+      "Bus Driver",
+      "Pipeline"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Seorang insinyur otomotif merancang jaringan komunikasi antar modul elektronik pada kendaraan roda empat, seperti kontrol mesin, rem, dan dashboard. Protokol ini sangat tangguh menghadapi gangguan benturan sinyal dan kebisingan listrik di dalam mobil.Protokol standar jaringan komunikasi pada industri otomotif tersebut adalah...",
+    "embed_html": "",
+    "options": [
+      "Ethernet",
+      "CAN Bus",
+      "LIN Bus",
+      "FlexRay",
+      "Zigbee"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Pengembang perangkat kantong udara (airbag) pada mobil harus memastikan balon udara mengembang dalam waktu kurang dari 20 milidetik setelah benturan terjadi. Sistem harus memberikan kepastian respon waktu absolut tanpa kegagalan sama sekali demi keselamatan jiwa pengemudi.Sistem komputer tertanam ini tergolong ke dalam tipe...",
+    "embed_html": "",
+    "options": [
+      "Soft Real-Time",
+      "Hard Real-Time",
+      "Firm Real-Time",
+      "Non-Deterministic",
+      "Event-Driven"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Sebuah tim pengembang membuat jam tangan pintar (smartwatch). Mereka memilih arsitektur prosesor yang memiliki instruksi hemat daya, struktur eksekusi yang sederhana, dan ukuran cip yang sangat kecil sehingga cocok dipasang pada perangkat sandang (wearable).Arsitektur prosesor yang paling banyak digunakan pada smartwatch adalah...",
+    "embed_html": "",
+    "options": [
+      "x86",
+      "ARM",
+      "MIPS",
+      "PowerPC",
+      "SPARC"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Seorang pelajar sedang memprogram mikrokontroler menggunakan bahasa C. Saat mengonfigurasi pin register masukan/keluaran digital, ia harus menentukan apakah suatu pin berfungsi untuk membaca sinyal dari tombol atau mengirimkan voltase ke lampu LED.Pin serbaguna pada mikrokontroler yang dapat dikonfigurasi tersebut adalah...",
+    "embed_html": "",
+    "options": [
+      "PWM",
+      "GPIO",
+      "ADC",
+      "DAC",
+      "UART"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Pada pembuatan alat pengukur tinggi badan otomatis, digunakan sensor jarak laser yang berkomunikasi secara serial asynchronous. Transmisi data ini tidak membutuhkan jalur sinyal clock tambahan, melainkan menyelaraskan kecepatan transfer melalui pengaturan baud rate pada kedua sisi.Antarmuka komunikasi serial yang digunakan pada alat tersebut adalah...",
+    "embed_html": "",
+    "options": [
+      "SPI",
+      "I2C",
+      "UART",
+      "CAN",
+      "Parallel Bus"
+    ],
+    "answer": 2,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Sebuah drone komersial dilengkapi dengan berbagai sensor seperti gyro, akselerometer, dan barometer. Untuk menggabungkan data dari banyak sensor agar navigasi drone tetap stabil dan akurat, sistem tertanam menggunakan algoritma pemrosesan sinyal khusus.Istilah untuk penggabungan data dari berbagai jenis sensor ini adalah...",
+    "embed_html": "",
+    "options": [
+      "Data Mining",
+      "Sensor Fusion",
+      "Multiplexing",
+      "Demultiplexing",
+      "Signal Filtering"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Seorang perancang mesin cuci otomatis membuat program yang mengatur urutan pencucian, pembilasan, dan pengeringan. Program disusun menggunakan konsep mesin keadaan terhingga yang berpindah dari satu mode ke mode lain berdasarkan input sensor air dan waktu.Model perancangan sistem berbasis status perpindahan ini dinamakan...",
+    "embed_html": "",
+    "options": [
+      "Object Oriented",
+      "Finite State Machine",
+      "Neural Network",
+      "Data Flow Diagram",
+      "Flowchart Linear"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Tim penguji keamanan menemukan celah pada firmware kunci pintu digital berbasis IoT. Untuk menutup celah keamanan tersebut tanpa harus menarik kembali produk dari konsumen, perusahaan mengirimkan pembaruan perangkat lunak secara nirkabel langsung ke perangkat.Metode pembaruan firmware secara nirkabel ini dikenal dengan sebutan...",
+    "embed_html": "",
+    "options": [
+      "OTA Update",
+      "Local Flash",
+      "JTAG Flash",
+      "Serial Download",
+      "TFTP Boot"
+    ],
+    "answer": 0,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Seorang insinyur elektronik menggunakan alat ukur gelombang untuk melihat bentuk sinyal digital dan mengukur waktu jeda (delay) komunikasi data pada jalur I2C yang mengalami kegagalan transmisi saat pengujian papan sirkuit.Alat ukur gelombang sinyal elektronik yang digunakan insinyur tersebut adalah...",
+    "embed_html": "",
+    "options": [
+      "Multimeter",
+      "Osciloscope",
+      "Function Generator",
+      "Logic Analyzer",
+      "Spectrum Analyzer"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Dalam pengoperasian sistem tertanam yang kompleks, digunakan perangkat lunak menjadwalkan tugas (task scheduling), mengelola memori, serta menangani antrean proses dengan waktu eksekusi yang dapat diprediksi secara presisi tinggi.Sistem operasi khusus untuk embedded system real-time ini dinamakan...",
+    "embed_html": "",
+    "options": [
+      "Windows Embedded",
+      "RTOS",
+      "Linux Desktop",
+      "Android Automotive",
+      "macOS"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Saat membuat alat pemantau tekanan ban mobil, tim teknisi menggunakan sensor mikro berukuran sangat kecil yang mengintegrasikan elemen mekanis dan elektronik dalam satu cip silikon berukuran milimeter.Teknologi pembuatan sensor mikro terintegrasi ini dinamakan...",
+    "embed_html": "",
+    "options": [
+      "VLSI",
+      "MEMS",
+      "PCB",
+      "System on Chip",
+      "Thick Film"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Seorang programmer sedang mengompilasi program aplikasi embedded di komputer PC berbasis x86 milik dirinya. Kode program tersebut nantinya akan dijalankan pada mikrokontroler target yang menggunakan arsitektur prosesor ARM.Proses kompilasi kode pada arsitektur berbeda dari perangkat target disebut...",
+    "embed_html": "",
+    "options": [
+      "Native Compilation",
+      "Cross Compilation",
+      "Decompilation",
+      "Interpretation",
+      "Assembly"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Sebuah perangkat pemindai sidik jari menggunakan sistem tertanam yang seluruh komponen utamanya—termasuk CPU, memori, pengontrol grafik, dan antarmuka I/O—terintegrasi penuh di dalam satu sirkuit terpadu tunggal.Istilah untuk pengintegrasian seluruh komponen sistem dalam satu chip adalah...",
+    "embed_html": "",
+    "options": [
+      "Microprocessor",
+      "System on Chip (SoC)",
+      "Single Board Computer",
+      "Motherboard",
+      "Multi-chip Module"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  },
+  {
+    "q": "Pabrik elektronik sedang melakukan tahap pengujian mendalam pada prototipe papan sirkuit baru. Teknisi menghubungkan pin khusus pada papan ke komputer untuk melakukan debugging tingkat hardware dan menguji memori internal cip secara langsung.Antarmuka standar internasional untuk pengujian dan debugging hardware tersebut adalah...",
+    "embed_html": "",
+    "options": [
+      "USB",
+      "JTAG",
+      "RS-485",
+      "PCI Express",
+      "SATA"
+    ],
+    "answer": 1,
+    "mapel": "Informatika",
+    "kelas": "XII-IPA1",
+    "jenis": "Penilaian Harian 1 (PH 1)"
+  }
+]

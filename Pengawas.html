@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Pengawas & Admin CBT-YAM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .tab-btn.active { background-color: #1e40af; color: #ffffff; border-color: #1e40af; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN LOGIN PENGAWAS / ADMIN -->
+  <!-- ===================================================================== -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-blue-800 to-indigo-700 p-6 text-white text-center">
+        <div class="w-14 h-14 bg-white/15 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl">
+          <i class="fas fa-user-shield"></i>
+        </div>
+        <h1 class="text-xl font-bold tracking-wide">PORTAL PENGAWAS & ADMIN</h1>
+        <p class="text-blue-100 text-xs mt-1">Sistem Monitoring & Manajemen CBT-YAM</p>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <!-- Pengaturan URL Web App (Dapat dibuka dengan klik ikon gear jika perlu ganti URL) -->
+        <div id="box-url-config" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-semibold text-slate-600">
+              <i class="fas fa-link text-blue-600 mr-1"></i> URL Google Apps Script (/exec)
+            </label>
+            <button type="button" onclick="simpanDanMuatUrl()" class="text-xs bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded-md font-medium transition">
+              Hubungkan
+            </button>
+          </div>
+          <input type="text" id="input-script-url" placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full text-xs px-2.5 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white" />
+        </div>
+
+        <!-- Peran Login -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-semibold text-slate-700">Peran Login</label>
+            <button type="button" onclick="document.getElementById('box-url-config').classList.toggle('hidden')" class="text-[11px] text-slate-400 hover:text-blue-600" title="Atur URL Web App">
+              <i class="fas fa-cog"></i> URL Server
+            </button>
+          </div>
+          <select id="login-role" onchange="toggleMapelField()"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+            <option value="pengawas">Pengawas / Guru Mata Pelajaran</option>
+            <option value="admin">Admin Utama (Semua Mata Pelajaran)</option>
+          </select>
+        </div>
+
+        <!-- Pilih Mata Pelajaran -->
+        <div id="box-pilih-mapel">
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-semibold text-slate-700">Pilih Mata Pelajaran</label>
+            <button type="button" onclick="muatDaftarMapel()" class="text-xs text-blue-600 hover:underline flex items-center gap-1">
+              <i class="fas fa-sync-alt"></i> Muat Ulang
+            </button>
+          </div>
+          <select id="login-mapel"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+            <option value="">-- Memuat daftar mapel... --</option>
+          </select>
+          <p id="status-koneksi" class="text-[11px] mt-1.5 text-slate-500">
+            Menghubungkan ke database ujian...
+          </p>
+          <div id="manual-mapel-wrap" class="hidden mt-2">
+            <input type="text" id="login-mapel-manual" placeholder="Ketik nama mapel secara manual (opsional)"
+              class="w-full px-3 py-2 border border-amber-300 bg-amber-50 rounded-xl text-xs focus:ring-2 focus:ring-amber-500 outline-none" />
+          </div>
+        </div>
+
+        <!-- PIN Akses -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">PIN Akses</label>
+          <input type="password" id="login-pin" placeholder="Masukkan PIN (Pengawas: GURU2026 / Admin: ADMIN2026)"
+            onkeydown="if(event.key==='Enter') prosesLogin()"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+
+        <div id="login-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 p-2.5 rounded-lg"></div>
+
+        <button type="button" onclick="prosesLogin()"
+          class="w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+          <i class="fas fa-sign-in-alt"></i> Masuk Dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DASHBOARD UTAMA PENGAWAS & ADMIN -->
+  <!-- ===================================================================== -->
+  <div id="dashboard-screen" class="hidden">
+    <!-- Header Bar -->
+    <header class="bg-blue-900 text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-white/15 rounded-xl flex items-center justify-center text-lg">
+            <i class="fas fa-desktop"></i>
+          </div>
+          <div>
+            <h1 class="font-bold text-base leading-tight">CBT-YAM Ruang Pengawas</h1>
+            <p class="text-xs text-blue-200" id="header-info-role">Peran: Pengawas | Mapel: -</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="sync-badge" class="text-xs bg-blue-800 border border-blue-700 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Sync (10d)
+          </span>
+          <button onclick="sinkronkanSemuaData(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+            <i class="fas fa-sync-alt" id="icon-sync"></i> Sinkronkan
+          </button>
+          <button onclick="logout()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-2 rounded-lg transition">
+            <i class="fas fa-sign-out-alt"></i> Keluar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigasi Tab -->
+    <div class="max-w-7xl mx-auto px-4 pt-4">
+      <div class="flex flex-wrap gap-2 border-b border-slate-300 pb-3">
+        <button onclick="bukaTab('monitoring')" id="tab-btn-monitoring" class="tab-btn active px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white transition flex items-center gap-2">
+          <i class="fas fa-users-viewfinder"></i> Monitoring Ujian Live
+        </button>
+        <button onclick="bukaTab('paket')" id="tab-btn-paket" class="tab-btn admin-only hidden px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white transition flex items-center gap-2">
+          <i class="fas fa-key"></i> Jadwal & Token Ujian
+        </button>
+        <button onclick="bukaTab('nilai')" id="tab-btn-nilai" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white transition flex items-center gap-2">
+          <i class="fas fa-chart-bar"></i> Rekap Hasil Nilai
+        </button>
+        <button onclick="bukaTab('peserta')" id="tab-btn-peserta" class="tab-btn admin-only hidden px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white transition flex items-center gap-2">
+          <i class="fas fa-user-graduate"></i> Data Peserta
+        </button>
+      </div>
+    </div>
+
+    <!-- Konten Utama -->
+    <main class="max-w-7xl mx-auto px-4 py-5">
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: MONITORING UJIAN LIVE -->
+      <!-- ================================================================= -->
+      <section id="tab-monitoring" class="space-y-4">
+        <!-- Kartu Statistik -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs text-slate-500">Total Peserta</p>
+            <p class="text-2xl font-bold text-slate-800 mt-1" id="stat-total">0</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs text-slate-500">Belum Login</p>
+            <p class="text-2xl font-bold text-slate-500 mt-1" id="stat-belum">0</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-blue-200 shadow-sm">
+            <p class="text-xs text-blue-600">Sudah Login / Siap</p>
+            <p class="text-2xl font-bold text-blue-700 mt-1" id="stat-login">0</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-amber-200 shadow-sm">
+            <p class="text-xs text-amber-600">Sedang Mengerjakan</p>
+            <p class="text-2xl font-bold text-amber-600 mt-1" id="stat-mengerjakan">0</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-emerald-200 shadow-sm">
+            <p class="text-xs text-emerald-600">Selesai Ujian</p>
+            <p class="text-2xl font-bold text-emerald-700 mt-1" id="stat-selesai">0</p>
+          </div>
+        </div>
+
+        <!-- Filter & Pencarian -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center gap-3">
+          <div class="flex-1 min-w-[200px]">
+            <input type="text" id="filter-cari" oninput="renderTabelMonitoring()" placeholder="Cari Nama atau User ID siswa..."
+              class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+          </div>
+          <select id="filter-kelas" onchange="renderTabelMonitoring()" class="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white">
+            <option value="">Semua Kelas</option>
+          </select>
+          <select id="filter-status" onchange="renderTabelMonitoring()" class="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white">
+            <option value="">Semua Status</option>
+            <option value="Belum Login">Belum Login</option>
+            <option value="Sudah Login">Sudah Login</option>
+            <option value="Sedang Mengerjakan">Sedang Mengerjakan</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Reset">Diizinkan Lanjut (Reset)</option>
+            <option value="Terblokir">Terblokir (Pelanggaran)</option>
+          </select>
+        </div>
+
+        <!-- Tabel Monitoring -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-600">
+                <th class="py-3 px-4">No</th>
+                <th class="py-3 px-4">User ID</th>
+                <th class="py-3 px-4">Nama Peserta</th>
+                <th class="py-3 px-4">Kelas</th>
+                <th class="py-3 px-4">Mapel</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4">Progres</th>
+                <th class="py-3 px-4">Pelanggaran</th>
+                <th class="py-3 px-4">Kode Reset</th>
+                <th class="py-3 px-4">Update Terakhir</th>
+                <th class="py-3 px-4 text-center">Aksi Pengawas</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-monitoring" class="divide-y divide-slate-100 text-xs">
+              <tr>
+                <td colspan="11" class="py-8 text-center text-slate-400">Memuat data monitoring...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: JADWAL & TOKEN UJIAN (KHUSUS ADMIN) -->
+      <!-- ================================================================= -->
+      <section id="tab-paket" class="hidden space-y-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <h2 class="font-bold text-sm text-slate-800 mb-3"><i class="fas fa-plus-circle text-blue-600 mr-1"></i> Tambah / Perbarui Paket & Token Ujian</h2>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+            <input type="text" id="pkt-jenis" placeholder="Jenis Ujian (mis: PTS / PAS)" class="px-3 py-2 border border-slate-300 rounded-lg" />
+            <input type="text" id="pkt-mapel" placeholder="Mata Pelajaran (mis: Matematika)" class="px-3 py-2 border border-slate-300 rounded-lg" />
+            <input type="text" id="pkt-kelas" placeholder="Kelas (mis: X-A atau Semua)" class="px-3 py-2 border border-slate-300 rounded-lg" />
+            <input type="number" id="pkt-durasi" placeholder="Durasi (menit)" value="60" class="px-3 py-2 border border-slate-300 rounded-lg" />
+            <input type="text" id="pkt-token" placeholder="Token (mis: MTK2026)" class="px-3 py-2 border border-slate-300 rounded-lg uppercase" />
+            <input type="date" id="pkt-tanggal" class="px-3 py-2 border border-slate-300 rounded-lg" />
+            <input type="time" id="pkt-mulai" class="px-3 py-2 border border-slate-300 rounded-lg" />
+            <input type="time" id="pkt-selesai" class="px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <button onclick="simpanPaketUjian()" class="mt-3 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold px-4 py-2 rounded-lg">
+            <i class="fas fa-save mr-1"></i> Simpan Paket Ujian
+          </button>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-600">
+                <th class="py-3 px-4">Jenis</th>
+                <th class="py-3 px-4">Mata Pelajaran</th>
+                <th class="py-3 px-4">Kelas</th>
+                <th class="py-3 px-4">Durasi</th>
+                <th class="py-3 px-4">Token Aktif</th>
+                <th class="py-3 px-4">Jadwal</th>
+                <th class="py-3 px-4 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-paket" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: REKAP HASIL NILAI -->
+      <!-- ================================================================= -->
+      <section id="tab-nilai" class="hidden space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-600">
+                <th class="py-3 px-4">Waktu Selesai</th>
+                <th class="py-3 px-4">Peserta</th>
+                <th class="py-3 px-4">Kelas</th>
+                <th class="py-3 px-4">Mapel</th>
+                <th class="py-3 px-4">Jenis</th>
+                <th class="py-3 px-4">Benar / Salah</th>
+                <th class="py-3 px-4">Skor</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-nilai" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 4: DATA PESERTA (KHUSUS ADMIN) -->
+      <!-- ================================================================= -->
+      <section id="tab-peserta" class="hidden space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-600">
+                <th class="py-3 px-4">User ID</th>
+                <th class="py-3 px-4">Password</th>
+                <th class="py-3 px-4">Nama Lengkap</th>
+                <th class="py-3 px-4">Kelas</th>
+                <th class="py-3 px-4">Sekolah</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-peserta" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL KODE RESET PESERTA -->
+  <!-- ===================================================================== -->
+  <div id="modal-reset" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+      <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
+        <i class="fas fa-key"></i>
+      </div>
+      <h3 class="font-bold text-base text-slate-800">Reset Peserta Berhasil</h3>
+      <p class="text-xs text-slate-500 mt-1" id="modal-reset-nama">Berikan kode 6 digit ini kepada peserta:</p>
+      <div class="my-4 bg-slate-100 border-2 border-dashed border-blue-400 rounded-xl py-3 px-4">
+        <span id="modal-reset-kode" class="text-3xl font-mono font-extrabold tracking-widest text-blue-700 select-all">000000</span>
+      </div>
+      <p class="text-[11px] text-slate-500 mb-3">Kode ini juga tersimpan di kolom <b>Kode Reset</b> pada tabel monitoring.</p>
+      <button onclick="document.getElementById('modal-reset').classList.add('hidden')"
+        class="w-full bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold py-2.5 rounded-xl">
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI DEFAULT
+    // =========================================================================
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzn9YlpsCvtxt4smUbxacDQQilE8B_-DuhxOGX-hyEpUbxlHtZhBLHOkGmZK1NAwwCq/exec";
+    const ADMIN_PIN = "ADMIN2026";
+    const PENGAWAS_PIN = "GURU2026";
+
+    let GOOGLE_SCRIPT_URL = localStorage.getItem("cbt_yam_script_url") || DEFAULT_SCRIPT_URL;
+    let sessionAuth = null; // { role: 'pengawas' | 'admin', mapel: '' }
+    let dataMonitoring = [];
+    let dataEditor = { siswa: [], paket: [], soal: [], nilai: [] };
+    let syncTimer = null;
+
+    // Inisialisasi saat halaman dibuka
+    window.addEventListener("DOMContentLoaded", () => {
+      const urlInput = document.getElementById("input-script-url");
+      if (GOOGLE_SCRIPT_URL) {
+        urlInput.value = GOOGLE_SCRIPT_URL;
+        muatDaftarMapel();
+      } else {
+        document.getElementById("box-url-config").classList.remove("hidden");
+        setStatusKoneksi("Belum ada URL Google Apps Script. Tempel URL /exec lalu klik Hubungkan.", "amber");
+        tampilkanInputManualMapel(true);
+      }
+    });
+
+    function setStatusKoneksi(teks, warna) {
+      const el = document.getElementById("status-koneksi");
+      const warnaMap = {
+        green: "text-[11px] mt-1.5 text-emerald-700 font-medium",
+        red: "text-[11px] mt-1.5 text-red-600 font-medium",
+        amber: "text-[11px] mt-1.5 text-amber-700 font-medium"
+      };
+      el.className = warnaMap[warna] || "text-[11px] mt-1.5 text-slate-500";
+      el.innerHTML = teks;
+    }
+
+    function tampilkanInputManualMapel(tampil) {
+      const wrap = document.getElementById("manual-mapel-wrap");
+      if (tampil) wrap.classList.remove("hidden");
+      else wrap.classList.add("hidden");
+    }
+
+    function simpanDanMuatUrl() {
+      const raw = document.getElementById("input-script-url").value.trim();
+      if (!raw || !raw.startsWith("https://script.google.com/")) {
+        setStatusKoneksi("URL tidak valid! Harus diawali https://script.google.com/... dan diakhiri /exec", "red");
+        return;
+      }
+      GOOGLE_SCRIPT_URL = raw;
+      localStorage.setItem("cbt_yam_script_url", raw);
+      muatDaftarMapel();
+    }
+
+    async function muatDaftarMapel() {
+      const select = document.getElementById("login-mapel");
+      if (!GOOGLE_SCRIPT_URL) {
+        select.innerHTML = `<option value="">-- Masukkan URL Script di atas dulu --</option>`;
+        tampilkanInputManualMapel(true);
+        return;
+      }
+
+      select.innerHTML = `<option value="">-- Menghubungkan ke Google Sheet... --</option>`;
+      setStatusKoneksi(`<i class="fas fa-spinner fa-spin mr-1"></i> Menghubungkan ke Google Sheets...`, "amber");
+
+      try {
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=get_daftar_mapel&_t=${Date.now()}`);
+        const text = await res.text();
+        let json;
+        try {
+          json = JSON.parse(text);
+        } catch (e) {
+          throw new Error("Server tidak membalas JSON. Pastikan deployment disetel ke 'Siapa saja (Anyone)'.");
+        }
+
+        if (json.error) {
+          throw new Error(json.error);
+        }
+
+        let list = Array.isArray(json.mapelList) ? json.mapelList : [];
+
+        // Cadangan (fallback): Jika mapelList kosong, ambil dari get_editor_data (tab Pengaturan & BankSoal)
+        if (list.length === 0) {
+          try {
+            const resEd = await fetch(`${GOOGLE_SCRIPT_URL}?action=get_editor_data&_t=${Date.now()}`);
+            const jsonEd = await resEd.json();
+            const setCadangan = new Set();
+            (jsonEd.paket || []).forEach(p => { if (p.mapel) setCadangan.add(String(p.mapel).trim()); });
+            (jsonEd.soal || []).forEach(s => { if (s.mapel && s.mapel !== "Umum") setCadangan.add(String(s.mapel).trim()); });
+            list = Array.from(setCadangan).sort();
+          } catch (_) {}
+        }
+
+        if (list.length === 0) {
+          select.innerHTML = `<option value="">-- Belum ada mapel di Sheet (isi manual di bawah) --</option>`;
+          setStatusKoneksi(`<i class="fas fa-info-circle mr-1"></i> Terhubung, tetapi belum ada mapel di Sheet Pengaturan/BankSoal.`, "amber");
+          tampilkanInputManualMapel(true);
+        } else {
+          select.innerHTML = `<option value="">-- Pilih Mata Pelajaran --</option>` +
+            list.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
+          setStatusKoneksi(`<i class="fas fa-check-circle mr-1"></i> Terhubung! Ditemukan <b>${list.length}</b> mata pelajaran.`, "green");
+          tampilkanInputManualMapel(false);
+        }
+      } catch (err) {
+        select.innerHTML = `<option value="">-- Gagal memuat mapel (isi manual di bawah) --</option>`;
+        document.getElementById("box-url-config").classList.remove("hidden");
+        setStatusKoneksi(`<i class="fas fa-exclamation-triangle mr-1"></i> ${escapeHtml(err.message)}`, "red");
+        tampilkanInputManualMapel(true);
+      }
+    }
+
+    function toggleMapelField() {
+      const role = document.getElementById("login-role").value;
+      const box = document.getElementById("box-pilih-mapel");
+      if (role === "admin") box.classList.add("hidden");
+      else box.classList.remove("hidden");
+    }
+
+    function prosesLogin() {
+      const errBox = document.getElementById("login-error");
+      errBox.classList.add("hidden");
+
+      const urlVal = document.getElementById("input-script-url").value.trim() || GOOGLE_SCRIPT_URL;
+      if (!urlVal) {
+        errBox.textContent = "Harap isi URL Google Apps Script (/exec) terlebih dahulu.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      GOOGLE_SCRIPT_URL = urlVal;
+      localStorage.setItem("cbt_yam_script_url", urlVal);
+
+      const role = document.getElementById("login-role").value;
+      const pin = document.getElementById("login-pin").value.trim();
+      const mapelSelect = document.getElementById("login-mapel").value.trim();
+      const mapelManual = document.getElementById("login-mapel-manual").value.trim();
+      const mapelFinal = mapelSelect || mapelManual;
+
+      if (role === "admin") {
+        if (pin !== ADMIN_PIN) {
+          errBox.textContent = "PIN Admin Utama salah!";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        sessionAuth = { role: "admin", mapel: "" };
+      } else {
+        if (!mapelFinal) {
+          errBox.textContent = "Pilih mata pelajaran dari dropdown atau ketik nama mapel secara manual.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        if (pin !== PENGAWAS_PIN && pin !== ADMIN_PIN) {
+          errBox.textContent = "PIN Pengawas salah!";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        sessionAuth = { role: "pengawas", mapel: mapelFinal };
+      }
+
+      // Masuk ke Dashboard
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("dashboard-screen").classList.remove("hidden");
+
+      const infoEl = document.getElementById("header-info-role");
+      if (sessionAuth.role === "admin") {
+        infoEl.textContent = "Peran: Admin Utama | Akses Semua Mata Pelajaran";
+        document.querySelectorAll(".admin-only").forEach(el => el.classList.remove("hidden"));
+      } else {
+        infoEl.textContent = `Peran: Pengawas | Mata Pelajaran: ${sessionAuth.mapel}`;
+        document.querySelectorAll(".admin-only").forEach(el => el.classList.add("hidden"));
+      }
+
+      sinkronkanSemuaData(true);
+      if (syncTimer) clearInterval(syncTimer);
+      syncTimer = setInterval(() => sinkronkanSemuaData(false), 10000);
+    }
+
+    function logout() {
+      if (syncTimer) clearInterval(syncTimer);
+      sessionAuth = null;
+      document.getElementById("dashboard-screen").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+      document.getElementById("login-pin").value = "";
+    }
+
+    function bukaTab(namaTab) {
+      ["monitoring", "paket", "nilai", "peserta"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add("hidden");
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (btn) btn.classList.remove("active");
+      });
+      document.getElementById(`tab-${namaTab}`).classList.remove("hidden");
+      document.getElementById(`tab-btn-${namaTab}`).classList.add("active");
+    }
+
+    async function sinkronkanSemuaData(showSpin) {
+      if (!sessionAuth || !GOOGLE_SCRIPT_URL) return;
+      const icon = document.getElementById("icon-sync");
+      if (showSpin && icon) icon.classList.add("fa-spin");
+
+      try {
+        const qMapel = sessionAuth.role === "pengawas" ? `&mapel=${encodeURIComponent(sessionAuth.mapel)}` : "";
+        const [resMon, resEd] = await Promise.all([
+          fetch(`${GOOGLE_SCRIPT_URL}?action=get_monitoring${qMapel}&_t=${Date.now()}`),
+          fetch(`${GOOGLE_SCRIPT_URL}?action=get_editor_data&_t=${Date.now()}`)
+        ]);
+
+        const jsonMon = await resMon.json();
+        const jsonEd = await resEd.json();
+
+        dataMonitoring = Array.isArray(jsonMon.list) ? jsonMon.list : [];
+        dataEditor = {
+          siswa: Array.isArray(jsonEd.siswa) ? jsonEd.siswa : [],
+          paket: Array.isArray(jsonEd.paket) ? jsonEd.paket : [],
+          soal: Array.isArray(jsonEd.soal) ? jsonEd.soal : [],
+          nilai: Array.isArray(jsonEd.nilai) ? jsonEd.nilai : []
+        };
+
+        perbaruiOpsiFilterKelas();
+        renderTabelMonitoring();
+        renderTabelPaket();
+        renderTabelNilai();
+        renderTabelPeserta();
+      } catch (err) {
+        console.error("Gagal sinkronisasi:", err);
+      } finally {
+        if (icon) icon.classList.remove("fa-spin");
+      }
+    }
+
+    function perbaruiOpsiFilterKelas() {
+      const select = document.getElementById("filter-kelas");
+      const valSebelum = select.value;
+      const kelasSet = new Set();
+      dataMonitoring.forEach(item => {
+        if (item.kelas && item.kelas !== "-") kelasSet.add(item.kelas);
+      });
+      select.innerHTML = `<option value="">Semua Kelas</option>` +
+        Array.from(kelasSet).sort().map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join("");
+      select.value = valSebelum;
+    }
+
+    function renderTabelMonitoring() {
+      const tbody = document.getElementById("tbody-monitoring");
+      const cari = document.getElementById("filter-cari").value.trim().toLowerCase();
+      const fKelas = document.getElementById("filter-kelas").value;
+      const fStatus = document.getElementById("filter-status").value;
+
+      // Hitung statistik keseluruhan
+      let cTotal = dataMonitoring.length, cBelum = 0, cLogin = 0, cMengerjakan = 0, cSelesai = 0;
+      dataMonitoring.forEach(d => {
+        const st = String(d.status || "");
+        if (st === "Belum Login") cBelum++;
+        else if (st === "Selesai") cSelesai++;
+        else if (st.includes("Mengerjakan")) cMengerjakan++;
+        else cLogin++;
+      });
+
+      document.getElementById("stat-total").textContent = cTotal;
+      document.getElementById("stat-belum").textContent = cBelum;
+      document.getElementById("stat-login").textContent = cLogin;
+      document.getElementById("stat-mengerjakan").textContent = cMengerjakan;
+      document.getElementById("stat-selesai").textContent = cSelesai;
+
+      const filtered = dataMonitoring.filter(d => {
+        const matchCari = !cari || String(d.nama).toLowerCase().includes(cari) || String(d.userId).toLowerCase().includes(cari);
+        const matchKelas = !fKelas || d.kelas === fKelas;
+        const matchStatus = !fStatus || String(d.status || "").includes(fStatus);
+        return matchCari && matchKelas && matchStatus;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" class="py-8 text-center text-slate-400">Tidak ada data peserta yang sesuai filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((d, idx) => {
+        const st = String(d.status || "Belum Login");
+        let badgeClass = "bg-slate-100 text-slate-600";
+        if (st === "Selesai") badgeClass = "bg-emerald-100 text-emerald-700";
+        else if (st.includes("Mengerjakan")) badgeClass = "bg-amber-100 text-amber-700";
+        else if (st.includes("Reset")) badgeClass = "bg-purple-100 text-purple-700";
+        else if (st.includes("Terblokir")) badgeClass = "bg-rose-100 text-rose-700";
+        else if (st !== "Belum Login") badgeClass = "bg-blue-100 text-blue-700";
+
+        const pelanggaranBadge = Number(d.pelanggaran) > 0
+          ? `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold">${d.pelanggaran}x</span>`
+          : `<span class="text-slate-400">0</span>`;
+
+        const kodeResetHtml = d.kodeReset
+          ? `<span class="font-mono font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded border border-amber-300 select-all">${escapeHtml(d.kodeReset)}</span>`
+          : `<span class="text-slate-300">-</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-4 text-slate-500">${idx + 1}</td>
+            <td class="py-2.5 px-4 font-mono font-semibold text-slate-700">${escapeHtml(d.userId)}</td>
+            <td class="py-2.5 px-4 font-medium text-slate-800">${escapeHtml(d.nama)}</td>
+            <td class="py-2.5 px-4">${escapeHtml(d.kelas)}</td>
+            <td class="py-2.5 px-4">${escapeHtml(d.mapel)}</td>
+            <td class="py-2.5 px-4"><span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${badgeClass}">${escapeHtml(st)}</span></td>
+            <td class="py-2.5 px-4 font-mono">${escapeHtml(d.progres)}</td>
+            <td class="py-2.5 px-4">${pelanggaranBadge}</td>
+            <td class="py-2.5 px-4">${kodeResetHtml}</td>
+            <td class="py-2.5 px-4 text-[11px] text-slate-500">${escapeHtml(d.waktuUpdate)}</td>
+            <td class="py-2.5 px-4 text-center">
+              <button type="button"
+                data-uid="${encodeURIComponent(d.userId)}"
+                data-nama="${encodeURIComponent(d.nama)}"
+                data-kelas="${encodeURIComponent(d.kelas)}"
+                data-mapel="${encodeURIComponent(d.mapel)}"
+                onclick="resetPesertaFromBtn(this)"
+                class="bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg transition shadow-sm">
+                <i class="fas fa-rotate-right mr-1"></i> Reset
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function resetPesertaFromBtn(btn) {
+      const userId = decodeURIComponent(btn.getAttribute("data-uid") || "");
+      const nama = decodeURIComponent(btn.getAttribute("data-nama") || "");
+      const kelas = decodeURIComponent(btn.getAttribute("data-kelas") || "");
+      const mapel = decodeURIComponent(btn.getAttribute("data-mapel") || "");
+
+      if (!confirm(`Reset ujian untuk ${nama} (${userId})?\nNilai/blokir sebelumnya akan dihapus dan kode reset 6 digit baru akan dibuat.`)) return;
+
+      const targetMapel = (sessionAuth && sessionAuth.role === "pengawas" ? sessionAuth.mapel : mapel) || "Umum";
+      const teksAsli = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fas fa-spinner fa-spin mr-1"></i> Memproses...`;
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "reset_peserta_guru",
+            userId: userId,
+            nama: nama,
+            kelas: kelas,
+            mapel: targetMapel
+          })
+        });
+
+        const text = await res.text();
+        let json;
+        try {
+          json = JSON.parse(text);
+        } catch (e) {
+          throw new Error("Respon server bukan JSON. Pastikan Code.gs sudah di-deploy ke Versi Baru.");
+        }
+
+        if (json.success && json.kodeReset) {
+          document.getElementById("modal-reset-nama").textContent = `Kode reset baru untuk ${nama} (${userId}):`;
+          document.getElementById("modal-reset-kode").textContent = json.kodeReset;
+          document.getElementById("modal-reset").classList.remove("hidden");
+          await sinkronkanSemuaData(false);
+        } else {
+          alert("Server gagal membuat kode reset: " + (json.message || json.error || "Respon tidak valid"));
+        }
+      } catch (err) {
+        alert("Gagal mereset peserta: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = teksAsli;
+      }
+    }
+
+    function renderTabelPaket() {
+      const tbody = document.getElementById("tbody-paket");
+      if (!tbody) return;
+      if (dataEditor.paket.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Belum ada paket ujian di sheet Pengaturan.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = dataEditor.paket.map(p => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-4">${escapeHtml(p.jenis)}</td>
+          <td class="py-2.5 px-4 font-semibold">${escapeHtml(p.mapel)}</td>
+          <td class="py-2.5 px-4">${escapeHtml(p.kelas)}</td>
+          <td class="py-2.5 px-4">${p.durasi} menit</td>
+          <td class="py-2.5 px-4"><span class="font-mono font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded">${escapeHtml(p.token)}</span></td>
+          <td class="py-2.5 px-4 text-slate-500">${escapeHtml(p.tanggal || "-")} (${escapeHtml(p.jamMulai || "00:00")} - ${escapeHtml(p.jamSelesai || "23:59")})</td>
+          <td class="py-2.5 px-4 text-center">
+            <button onclick="hapusPaket(${p.rowIndex})" class="text-red-600 hover:underline text-xs font-semibold">Hapus</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function simpanPaketUjian() {
+      const paket = {
+        jenis: document.getElementById("pkt-jenis").value.trim() || "Ujian",
+        mapel: document.getElementById("pkt-mapel").value.trim(),
+        kelas: document.getElementById("pkt-kelas").value.trim() || "Semua",
+        durasi: Number(document.getElementById("pkt-durasi").value) || 60,
+        token: document.getElementById("pkt-token").value.trim().toUpperCase(),
+        tanggal: document.getElementById("pkt-tanggal").value,
+        jamMulai: document.getElementById("pkt-mulai").value,
+        jamSelesai: document.getElementById("pkt-selesai").value
+      };
+      if (!paket.mapel || !paket.token) {
+        alert("Mata pelajaran dan Token wajib diisi!");
+        return;
+      }
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "save_paket", ...paket })
+      });
+      sinkronkanSemuaData(true);
+    }
+
+    async function hapusPaket(rowIndex) {
+      if (!confirm("Hapus jadwal/token ujian ini?")) return;
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "delete_paket", rowIndex })
+      });
+      sinkronkanSemuaData(true);
+    }
+
+    function renderTabelNilai() {
+      const tbody = document.getElementById("tbody-nilai");
+      if (!tbody) return;
+      const list = sessionAuth.role === "pengawas"
+        ? dataEditor.nilai.filter(n => n.mapel.toLowerCase() === sessionAuth.mapel.toLowerCase())
+        : dataEditor.nilai;
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Belum ada hasil nilai masuk.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(n => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-4 text-slate-500">${escapeHtml(n.waktu)}</td>
+          <td class="py-2.5 px-4 font-semibold">${escapeHtml(n.peserta)}</td>
+          <td class="py-2.5 px-4">${escapeHtml(n.kelas)}</td>
+          <td class="py-2.5 px-4">${escapeHtml(n.mapel)}</td>
+          <td class="py-2.5 px-4">${escapeHtml(n.jenis)}</td>
+          <td class="py-2.5 px-4">${n.benar} / ${n.salah}</td>
+          <td class="py-2.5 px-4 font-bold text-blue-700">${n.skor}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderTabelPeserta() {
+      const tbody = document.getElementById("tbody-peserta");
+      if (!tbody) return;
+      if (dataEditor.siswa.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">Belum ada data peserta.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = dataEditor.siswa.map(s => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-4 font-mono font-semibold">${escapeHtml(s.userId)}</td>
+          <td class="py-2.5 px-4 font-mono text-slate-500">${escapeHtml(s.password)}</td>
+          <td class="py-2.5 px-4 font-medium">${escapeHtml(s.nama)}</td>
+          <td class="py-2.5 px-4">${escapeHtml(s.kelas)}</td>
+          <td class="py-2.5 px-4">${escapeHtml(s.sekolah)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
