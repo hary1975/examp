@@ -49,9 +49,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- =========================================================
-       MODAL PERINGATAN PELANGGARAN UJIAN (KESEMPATAN 3X)
-  ========================================================= -->
+  <!-- MODAL PERINGATAN PELANGGARAN UJIAN (KESEMPATAN 3X) -->
   <div id="violation-modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4 hidden">
     <div class="bg-white rounded-2xl shadow-2xl border-2 border-rose-500 max-w-md w-full p-6 text-center space-y-4">
       <div class="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto text-3xl animate-bounce">
@@ -105,14 +103,13 @@
 
   <!-- =========================================================
        TAHAP 1: HALAMAN LOGIN SPLIT-SCREEN (UKURAN COMPACT)
-  ========================================================= -->
+       ========================================================= -->
   <main id="step-login" class="flex-grow flex items-center justify-center p-4 lavender-backdrop">
     <div class="w-full max-w-[720px] bg-white rounded-2xl shadow-[0_18px_40px_rgba(67,56,158,0.25)] overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[430px]">
       <!-- KOLOM KIRI: PANEL UNGU -->
       <div class="purple-panel text-white p-6 md:p-8 flex flex-col justify-between relative overflow-hidden">
         <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-white/5 pointer-events-none"></div>
         <div class="absolute -left-8 bottom-12 w-28 h-28 rounded-full bg-white/5 pointer-events-none"></div>
-
         <div class="relative z-10 my-auto flex flex-col items-center text-center">
           <div class="mb-4 flex items-center justify-center">
             <img id="login-custom-logo" src="logo.png" alt="Logo CBT-YAM"
@@ -145,7 +142,6 @@
             <p class="text-[11px] text-indigo-200 mt-1">Sistem Evaluasi & Tes Berbasis Komputer</p>
           </div>
         </div>
-
         <div class="relative z-10 grid grid-cols-3 gap-2 text-center pt-3">
           <div class="flex flex-col items-center gap-1">
             <div class="w-7 h-7 rounded-lg bg-white/15 flex items-center justify-center text-[11px]">
@@ -175,14 +171,12 @@
           <p class="text-[11px] text-slate-500 mt-1">
             Masuk menggunakan akun peserta ujian. <span class="text-[#6859dc] font-semibold">CBT-YAM Portal</span>
           </p>
-
           <form onsubmit="submitStudentLogin(event)" class="mt-6 space-y-5">
             <div>
               <input type="text" id="login-userid" required autocomplete="off"
                 placeholder="User ID atau Nomor Peserta"
                 class="underline-input w-full py-2 text-xs font-medium text-slate-800 placeholder-slate-400">
             </div>
-
             <div class="relative flex items-center">
               <input type="password" id="login-password" required placeholder="Password"
                 class="underline-input w-full py-2 pr-8 text-xs font-medium text-slate-800 placeholder-slate-400">
@@ -190,7 +184,6 @@
                 <i id="eye-icon" class="fa-regular fa-eye"></i>
               </button>
             </div>
-
             <div class="flex items-center justify-between text-[11px] text-slate-500 pt-0.5">
               <label class="flex items-center gap-1.5 cursor-pointer">
                 <input type="checkbox" id="chk-remember" class="w-3.5 h-3.5 accent-[#6859dc] rounded">
@@ -201,9 +194,7 @@
                 Lupa password?
               </button>
             </div>
-
             <div id="login-error" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-semibold px-3 py-2 rounded-lg text-center"></div>
-
             <div class="pt-1">
               <button type="submit" id="btn-student-login"
                 class="px-8 py-2 bg-[#6859dc] hover:bg-[#5748c7] text-white font-bold rounded-full text-xs tracking-wide shadow-[0_6px_16px_rgba(104,89,220,0.35)] transition flex items-center justify-center gap-2">
@@ -212,7 +203,6 @@
             </div>
           </form>
         </div>
-
         <div class="mt-6 pt-3 text-center md:text-left">
           <p class="text-xs font-extrabold tracking-widest text-indigo-200 uppercase select-none">
             CBT-YAM.SCH.ID
@@ -224,7 +214,7 @@
 
   <!-- =========================================================
        TAHAP 2: KONFIRMASI DATA & TOKEN
-  ========================================================= -->
+       ========================================================= -->
   <main id="step-profile" class="flex-grow flex items-center justify-center p-4 hidden">
     <div class="bg-white rounded-2xl shadow-lg border border-slate-200 max-w-3xl w-full overflow-hidden">
       <div class="header-gradient text-white px-5 py-3 flex justify-between items-center">
@@ -236,7 +226,6 @@
           <i class="fa-solid fa-right-from-bracket mr-1"></i> Keluar
         </button>
       </div>
-
       <div class="p-4 md:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
         <!-- KOLOM 1 (KIRI): ATURAN DAN TATA TERTIB UJIAN -->
         <div class="md:col-span-6 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3">
@@ -279,7 +268,6 @@
                 <h3 id="prof-nama" class="text-xs md:text-sm font-extrabold text-slate-900 leading-tight">-</h3>
               </div>
             </div>
-
             <div class="grid grid-cols-2 gap-2 text-[11px]">
               <div class="bg-white p-2 rounded-lg border border-slate-200">
                 <span class="text-slate-400 block text-[9px] uppercase font-bold">No. Peserta</span>
@@ -297,7 +285,6 @@
                 <span class="text-slate-400 block text-[9px] uppercase font-bold">Mata Ujian</span>
                 <div id="prof-mapel" class="text-indigo-700 font-bold text-xs leading-snug">-</div>
               </div>
-
               <div class="col-span-2 bg-indigo-50/75 p-2 rounded-lg border border-indigo-200 flex items-center justify-between gap-2">
                 <div>
                   <span class="text-slate-500 block text-[9px] uppercase font-bold">
@@ -322,10 +309,8 @@
                 oninput="this.value = this.value.toUpperCase()"
                 class="w-full px-3 py-2 bg-white border-2 border-amber-400 rounded-lg text-center text-sm font-extrabold tracking-widest uppercase text-slate-900 focus:outline-none focus:border-indigo-600">
             </div>
-
             <div id="resume-notice" class="hidden bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-semibold px-3 py-2 rounded-lg text-center"></div>
             <div id="token-error" class="hidden bg-rose-100 border border-rose-300 text-rose-800 text-[11px] font-bold px-3 py-2 rounded-lg text-center"></div>
-
             <button type="submit" id="btn-verify-token" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-lg text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5">
               <i class="fa-solid fa-play"></i>
               <span id="btn-verify-token-text">Mulai Ujian Sekarang</span>
@@ -338,7 +323,7 @@
 
   <!-- =========================================================
        TAHAP 3: LEMBAR UJIAN CBT
-  ========================================================= -->
+       ========================================================= -->
   <main id="step-exam" class="max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 hidden">
     <aside id="nav-sidebar" class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4 h-fit">
       <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
@@ -372,7 +357,6 @@
             </span>
             <span id="q-total-badge" class="text-xs font-semibold text-slate-500">dari 0 soal</span>
           </div>
-
           <div class="flex items-center gap-2.5">
             <div class="flex items-center bg-slate-100 border border-slate-300 rounded-xl p-0.5" title="Ubah Ukuran Huruf Soal">
               <button type="button" onclick="changeExamFontSize(-1)" class="px-2.5 py-1 text-[11px] font-extrabold text-slate-700 hover:bg-white hover:text-indigo-700 rounded-lg transition">A-</button>
@@ -385,7 +369,6 @@
             </div>
           </div>
         </div>
-
         <div id="exam-media-box" class="mb-5 flex justify-center hidden"></div>
         <div id="exam-question-text" class="text-base text-slate-900 leading-relaxed mb-6 font-medium whitespace-pre-line"></div>
         <div id="exam-options-list" class="space-y-3"></div>
@@ -411,7 +394,7 @@
 
   <!-- =========================================================
        TAHAP 4: HASIL AKHIR UJIAN / TERKUNCI PERMANEN
-  ========================================================= -->
+       ========================================================= -->
   <main id="step-result" class="flex-grow flex items-center justify-center p-4 hidden">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-7 text-center space-y-4">
       <div id="res-icon-wrap" class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl">
@@ -432,7 +415,7 @@
 
   <script>
     // URL WEB APP GOOGLE APPS SCRIPT (PASTIKAN SAMA DENGAN DEPLOYMENT TERBARU)
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzn9YlpsCvtxt4smUbxacDQQilE8B_-DuhxOGX-hyEpUbxlHtZhBLHOkGmZK1NAwwCq/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby5ccqbYbcsWQiBWRmhVFm2v3cLosuWoLFxgrue9qAJPrKMOXRkGsbgg3DIQiYXc53C/exec";
 
     let studentProfile = null;
     let selectedPaket = null;
@@ -446,6 +429,33 @@
     let examFinished = false;
     let examFontStep = 0;
     let isNavVisible = true;
+
+    // FORMAT RINGKAS UNTUK TAMPILAN MATA UJIAN (Misal: "Penilaian Harian 3 (PH 3) - Semester 1" -> "PH 3 - Smt 1")
+    function formatJenisRingkas(jenisFull) {
+      if (!jenisFull) return "";
+      let teks = String(jenisFull).trim();
+      const matchSingkatan = teks.match(/\(([^)]+)\)/);
+      const bagianSmt = teks.includes(" - ") ? teks.split(" - ")[1].trim() : "";
+
+      if (matchSingkatan) {
+        teks = matchSingkatan[1];
+      } else {
+        teks = teks.split(" - ")[0]
+          .replace(/Penilaian Harian/i, "PH")
+          .replace(/Penilaian Tengah Semester/i, "PTS")
+          .replace(/Penilaian Akhir Semester/i, "PAS")
+          .replace(/Try Out TKA \/ UTBK/i, "TO UTBK")
+          .replace(/Ujian Sekolah/i, "US");
+      }
+
+      if (bagianSmt) {
+        const smtRingkas = bagianSmt
+          .replace(/Semester\s*1/i, "Smt 1")
+          .replace(/Semester\s*2/i, "Smt 2");
+        return `${teks} - ${smtRingkas}`;
+      }
+      return teks;
+    }
 
     // TOGGLE NAVIGASI NOMOR SOAL
     function toggleNavSidebar() {
@@ -494,7 +504,6 @@
       return `cbtyam_locked_${studentProfile.userId}_${m}_${j}`.toUpperCase().replace(/\s+/g, "_");
     }
 
-    // Hapus seluruh penanda blokir & selesai milik siswa di localStorage perangkat ini
     function clearStudentLocalLocks(uid) {
       const uidUpper = String(uid || (studentProfile && studentProfile.userId) || "").toUpperCase().replace(/\s+/g, "_");
       if (!uidUpper) return;
@@ -539,7 +548,6 @@
       const noticeEl = document.getElementById('resume-notice');
       const btnText = document.getElementById('btn-verify-token-text');
       if (!noticeEl || !btnText) return;
-
       const saved = loadExamProgress();
       if (saved && saved.remainingSeconds > 0) {
         const answeredCount = Object.keys(saved.userAnswers || {}).length;
@@ -592,7 +600,6 @@
         const mapel = encodeURIComponent((selectedPaket && selectedPaket.mapel) || "Umum");
         const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=cek_kode_reset&userId=${uid}&mapel=${mapel}&kode=${encodeURIComponent(kodeTrim)}&_t=${Date.now()}`);
         const json = await res.json();
-
         if (json.valid === true) {
           clearStudentLocalLocks(studentProfile.userId);
           const errBox = document.getElementById('token-error');
@@ -757,7 +764,6 @@
     async function submitStudentLogin(e) {
       e.preventDefault();
       enterFullScreen();
-
       const userId = document.getElementById('login-userid').value.trim();
       const pass = document.getElementById('login-password').value.trim();
       const remember = document.getElementById('chk-remember').checked;
@@ -784,7 +790,6 @@
           errBox.classList.remove('hidden');
         } else if (data.profile) {
           studentProfile = data.profile;
-          // Jika server menyatakan siswa boleh lanjut (belum Selesai / sudah di-Reset pengawas), hapus blokir lokal
           if (data.clearLocalLock === true || data.isReset === true) {
             clearStudentLocalLocks(studentProfile.userId);
           }
@@ -840,13 +845,13 @@
       if (daftar.length > 0) {
         selectedPaket = daftar[0];
         if (daftar.length === 1) {
-          document.getElementById('prof-mapel').innerText = `${selectedPaket.mapel} (${selectedPaket.jenis})`;
+          document.getElementById('prof-mapel').innerText = `${selectedPaket.mapel} (${formatJenisRingkas(selectedPaket.jenis)})`;
         } else {
           const selHtml = daftar.map((p, idx) =>
-            `<option value="${idx}">${p.mapel} (${p.jenis})</option>`
+            `<option value="${idx}">${p.mapel} (${formatJenisRingkas(p.jenis)})</option>`
           ).join("");
           document.getElementById('prof-mapel').innerHTML =
-            `<select id="select-paket-ujian" onchange="onChangePaketUjian(this.value)" class="w-full bg-indigo-50 border border-indigo-200 rounded px-1.5 py-0.5 text-[11px] font-bold text-indigo-800 focus:outline-none">${selHtml}</select>`;
+            `<select id="select-paket-ujian" onchange="onChangePaketUjian(this.value)" class="w-full bg-indigo-50 border border-indigo-200 rounded px-1.5 py-1 text-[11px] font-bold text-indigo-800 focus:outline-none">${selHtml}</select>`;
         }
         updateJadwalDisplay(selectedPaket);
       } else {
@@ -855,14 +860,17 @@
         document.getElementById('prof-jadwal').innerText = "Menyesuaikan Sesi Token Aktif";
         document.getElementById('prof-status-waktu').innerText = "Menunggu Token";
       }
-
       checkResumeBanner();
     }
 
     function onChangePaketUjian(idx) {
       const daftar = studentProfile.daftarPaket || [];
       selectedPaket = daftar[Number(idx)] || null;
-      if (selectedPaket) updateJadwalDisplay(selectedPaket);
+      if (selectedPaket) {
+        updateJadwalDisplay(selectedPaket);
+        // Lapor ke server paket pilihan siswa agar baris di MonitoringUjian langsung sesuai Mapel & Jenis (Semester) yang dipilih
+        laporStatusKePengawas("Sudah Login", "Menunggu Token", 0);
+      }
       const errBox = document.getElementById('token-error');
       if (errBox) errBox.classList.add('hidden');
       checkResumeBanner();
@@ -900,7 +908,7 @@
 
       fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
         body: JSON.stringify({
           action: "update_status_ujian",
           userId: studentProfile.userId,
@@ -963,15 +971,14 @@
           return;
         }
 
-        // Server mengizinkan masuk / melanjutkan -> hapus semua blokir lokal lama di perangkat siswa
         selectedPaket = data.paket || selectedPaket;
         clearStudentLocalLocks(studentProfile.userId);
-
         examQuestions = data.questions;
+
         const durasiMenit = Number((selectedPaket && selectedPaket.durasi) || 60);
         const defaultSec = durasiMenit * 60;
-
         const savedProgress = loadExamProgress();
+
         if (savedProgress && savedProgress.remainingSeconds > 0) {
           userAnswers = savedProgress.userAnswers || {};
           raguMap = savedProgress.raguMap || {};
@@ -989,10 +996,10 @@
         examFinished = false;
         violationCount = 0;
         examActive = true;
+
         document.getElementById('hdr-violation-count').innerText = "0";
         document.getElementById('security-status-badge').classList.remove('hidden');
         document.getElementById('security-status-badge').classList.add('flex');
-
         document.getElementById('step-profile').classList.add('hidden');
         document.getElementById('step-exam').classList.remove('hidden');
         document.getElementById('q-total-badge').innerText = `dari ${examQuestions.length} soal`;
@@ -1040,6 +1047,7 @@
     function renderQuestion(idx) {
       currentIndex = idx;
       saveExamProgress();
+
       const q = examQuestions[idx];
       document.getElementById('q-number').innerText = idx + 1;
 
@@ -1119,7 +1127,6 @@
     function renderNavGrid() {
       const grid = document.getElementById('nav-grid');
       grid.innerHTML = "";
-
       examQuestions.forEach((_, i) => {
         const isAnswered = userAnswers[i] !== undefined;
         const isRagu = !!raguMap[i];
